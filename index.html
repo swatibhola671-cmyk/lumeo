@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumeo — Turn words into images and video</title>
+  <meta name="description" content="Lumeo is an AI studio that turns a written description into a finished image or a short video clip." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ============================== NAV ============================== -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="/" class="logo">
+        <span class="logo__mark" aria-hidden="true"></span>
+        Lumeo
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#engines">Engines</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#showcase">Showcase</a>
+        <a href="/studio.html">Studio</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="/studio.html" class="btn btn--primary btn--sm">Open studio</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <span class="eyebrow">Image &amp; video generation</span>
+      <h1>Describe a scene.<br />Lumeo <span class="gradient-text">renders it.</span></h1>
+      <p class="lead">
+        Type what you want to see and choose a still frame or a moving one.
+        Lumeo sends your prompt to leading generative models and brings back
+        a finished image or video clip in your browser.
+      </p>
+
+      <div class="hero__actions">
+        <a href="/studio.html" class="btn btn--primary">Open the studio</a>
+        <a href="#showcase" class="btn btn--ghost">See what it makes</a>
+      </div>
+
+      <form class="prompt-bar" action="/studio.html" method="get">
+        <input
+          type="text"
+          name="prompt"
+          placeholder="a lighthouse on a cliff at dawn, slow drifting fog, cinematic"
+          aria-label="Describe what you want to generate"
+        />
+        <button type="submit" class="btn btn--primary btn--sm">Generate</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================== FILMSTRIP ============================== -->
+  <div class="filmstrip" aria-hidden="true">
+    <div class="sprocket-row"></div>
+    <div class="filmstrip__viewport">
+      <div class="filmstrip__track" id="filmstrip-track">
+        <!-- frames injected by main.js, duplicated for seamless loop -->
+      </div>
+    </div>
+    <div class="sprocket-row"></div>
+  </div>
+
+  <!-- ============================== ENGINES ============================== -->
+  <section class="section" id="engines">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Two engines</span>
+        <h2>One prompt box. Two kinds of output.</h2>
+        <p>Switch between a still-image engine and a video engine without leaving the page. Both read the same kind of plain-language prompt.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature-card feature-card--wide">
+          <div>
+            <div class="feature-card__icon">◆</div>
+            <h3>Image generation</h3>
+            <p>Produce a single high-resolution frame from a text description — concept art, product shots, portraits, or backgrounds.</p>
+            <ul class="feature-list">
+              <li>Five aspect ratios, from square to widescreen and tall</li>
+              <li>Optional reference image for image-to-image edits</li>
+              <li>Download as PNG at full resolution</li>
+            </ul>
+          </div>
+          <div class="feature-card__visual">
+            <img src="https://picsum.photos/seed/lumeo-img-1/640/420" alt="Example AI-generated image of a misty mountain landscape" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="feature-card feature-card--wide">
+          <div class="feature-card__visual">
+            <img src="https://picsum.photos/seed/lumeo-vid-1/640/420" alt="Example frame from an AI-generated video clip of a city street" loading="lazy" />
+          </div>
+          <div>
+            <div class="feature-card__icon">▶</div>
+            <h3>Video generation</h3>
+            <p>Turn the same kind of prompt into a short motion clip, or animate a reference image you upload.</p>
+            <ul class="feature-list">
+              <li>Text-to-video and image-to-video, side by side</li>
+              <li>Adjustable clip length and aspect ratio</li>
+              <li>Preview in-browser, then download the MP4</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== HOW IT WORKS ============================== -->
+  <section class="section section--tight" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Process</span>
+        <h2>From sentence to render in three steps</h2>
+        <p>Every generation — image or video — follows the same short path.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step__index">01 / Describe</span>
+          <h3>Write what you want</h3>
+          <p>Describe the subject, setting, lighting, and mood in a sentence or two. The more specific, the closer the result.</p>
+        </div>
+        <div class="step">
+          <span class="step__index">02 / Configure</span>
+          <h3>Set the format</h3>
+          <p>Pick image or video, choose an aspect ratio, and — for video — a clip length. Add a reference image if you have one.</p>
+        </div>
+        <div class="step">
+          <span class="step__index">03 / Render</span>
+          <h3>Generate &amp; download</h3>
+          <p>Lumeo sends the job to the model, shows live progress, and returns a result you can preview and save.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SHOWCASE ============================== -->
+  <section class="section" id="showcase">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Showcase</span>
+        <h2>Built from prompts like these</h2>
+        <p>A sample of the kind of output each engine produces. Swap in your own results once you're generating — these are placeholders.</p>
+      </div>
+
+      <div class="showcase">
+        <div class="showcase__item showcase__item--wide">
+          <img src="https://picsum.photos/seed/lumeo-show-1/720/400" alt="" loading="lazy" />
+          <div class="showcase__caption">// neon city street, rain, cinematic — image</div>
+        </div>
+        <div class="showcase__item showcase__item--tall">
+          <img src="https://picsum.photos/seed/lumeo-show-2/360/780" alt="" loading="lazy" />
+          <div class="showcase__caption">// portrait, studio light — image</div>
+        </div>
+        <div class="showcase__item">
+          <img src="https://picsum.photos/seed/lumeo-show-3/360/360" alt="" loading="lazy" />
+          <div class="showcase__caption">// macro shot of dew on leaves — image</div>
+        </div>
+        <div class="showcase__item">
+          <img src="https://picsum.photos/seed/lumeo-show-4/360/360" alt="" loading="lazy" />
+          <div class="showcase__caption">// drifting clouds over canyon — video</div>
+        </div>
+        <div class="showcase__item showcase__item--wide">
+          <img src="https://picsum.photos/seed/lumeo-show-5/720/400" alt="" loading="lazy" />
+          <div class="showcase__caption">// slow pan across a night market — video</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CTA ============================== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <span class="eyebrow">Ready when you are</span>
+        <h2>Open the studio and generate your first frame</h2>
+        <p>No account needed for this demo — just a prompt.</p>
+        <a href="/studio.html" class="btn btn--primary">Open the studio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="/" class="logo">
+            <span class="logo__mark" aria-hidden="true"></span>
+            Lumeo
+          </a>
+          <p>An AI studio for turning written descriptions into images and short video clips.</p>
+        </div>
+
+        <div class="footer__links">
+          <div class="footer__col">
+            <h4>Product</h4>
+            <a href="/studio.html">Studio</a>
+            <a href="#engines">Engines</a>
+            <a href="#how-it-works">How it works</a>
+          </div>
+          <div class="footer__col">
+            <h4>Resources</h4>
+            <a href="#showcase">Showcase</a>
+            <a href="https://replicate.com/explore" target="_blank" rel="noopener">Model library</a>
+            <a href="https://replicate.com/account/api-tokens" target="_blank" rel="noopener">API tokens</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Lumeo. Built as a demo project.</span>
+        <span>Generation powered by your own Replicate API key.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
